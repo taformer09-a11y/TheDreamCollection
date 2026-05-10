@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --gold-dim: rgba(201,168,76,0.15);
+  --black: #0a0a0a;
+  --dark: #111111;
+  --dark2: #181818;
+  --dark3: #222;
+  --text: #e8e8e8;
+  --muted: #777;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--black); color:var(--text); font-family:'Rajdhani',sans-serif; font-size:16px; overflow-x:hidden; }
+
+/* NAV */
+header {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(10,10,10,0.96);
+  border-bottom:1px solid rgba(201,168,76,0.18);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 1.5rem; height:60px; gap:1rem;
+}
+.logo { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:900; color:var(--gold); letter-spacing:3px; text-transform:uppercase; white-space:nowrap; }
+nav { display:flex; overflow-x:auto; gap:0; }
+nav a {
+  color:var(--muted); text-decoration:none; font-size:0.72rem; font-weight:600;
+  letter-spacing:1.5px; text-transform:uppercase; padding:0 0.85rem;
+  height:60px; display:flex; align-items:center; border-bottom:2px solid transparent;
+  transition:all 0.2s; white-space:nowrap;
+}
+nav a:hover, nav a.active { color:var(--gold); border-bottom-color:var(--gold); }
+.grand-total { font-size:0.78rem; font-weight:600; color:var(--gold); white-space:nowrap; letter-spacing:1px; }
+
+/* HERO */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  background:radial-gradient(ellipse at center, #1c1400 0%, var(--black) 65%);
+  padding:80px 2rem 4rem;
+  position:relative;
+}
+.hero-eyebrow { font-size:0.78rem; letter-spacing:7px; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; }
+.hero h1 {
+  font-family:'Playfair Display',serif; font-size:clamp(3.5rem,9vw,8rem); font-weight:900;
+  line-height:0.95; background:linear-gradient(135deg,#e8c96a 0%,#c9a84c 40%,#f5e08a 70%,#a07830 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom:2rem;
+}
+.hero-divider { width:80px; height:1px; background:var(--gold); margin:0 auto 2rem; }
+.hero-stats { display:flex; gap:3rem; justify-content:center; flex-wrap:wrap; margin-bottom:3rem; }
+.hero-stat .num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:700; color:var(--gold); line-height:1; }
+.hero-stat .lbl { font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+.scroll-hint { font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+
+/* SECTIONS */
+section { padding:100px 0 60px; }
+section:first-of-type { padding-top:140px; }
+.section-header { text-align:center; margin-bottom:3rem; padding:0 2rem; }
+.section-eyebrow { font-size:0.72rem; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:0.75rem; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:700; line-height:1.1; }
+.section-sub { color:var(--muted); font-size:0.88rem; margin-top:0.75rem; }
+.section-price-bar {
+  display:inline-flex; align-items:center; gap:1rem; margin-top:1.25rem;
+  background:var(--dark2); border:1px solid rgba(201,168,76,0.2);
+  padding:0.6rem 1.5rem; border-radius:2px;
+}
+.section-price-bar span { font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+.section-price-bar strong { color:var(--gold); font-size:1.1rem; font-weight:600; }
+
+/* GRID */
+.car-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1px; background:rgba(201,168,76,0.08); margin:0 2rem; }
+.car-card {
+  background:var(--dark); padding:1.5rem; transition:background 0.2s;
+  position:relative; overflow:hidden;
+}
+.car-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
+  background:transparent; transition:background 0.2s;
+}
+.car-card:hover { background:var(--dark2); }
+.car-card:hover::before { background:var(--gold); }
+.car-brand { font-size:0.68rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:0.25rem; }
+.car-name { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; line-height:1.2; margin-bottom:1rem; }
+.car-specs { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; border-top:1px solid rgba(255,255,255,0.06); padding-top:1rem; }
+.spec-item .val { font-size:1.05rem; font-weight:600; color:var(--text); }
+.spec-item .key { font-size:0.65rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-top:2px; }
+.car-price { margin-top:1rem; border-top:1px solid rgba(201,168,76,0.12); padding-top:1rem; color:var(--gold); font-weight:600; font-size:1rem; letter-spacing:1px; }
+
+/* MOTORBIKE GRID */
+.moto-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1px; background:rgba(201,168,76,0.08); margin:0 2rem; }
+
+/* GRAND TOTAL SECTION */
+.grand-section {
+  background:linear-gradient(135deg,#1c1400 0%,var(--black) 100%);
+  border-top:1px solid rgba(201,168,76,0.2);
+  border-bottom:1px solid rgba(201,168,76,0.2);
+  padding:5rem 2rem;
+  text-align:center;
+}
+.grand-section h2 { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:400; letter-spacing:4px; text-transform:uppercase; color:var(--muted); margin-bottom:1rem; }
+.grand-amount { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,6vw,5rem); font-weight:900; color:var(--gold); }
+.totals-breakdown { display:flex; flex-wrap:wrap; justify-content:center; gap:2rem 3rem; margin-top:3rem; }
+.breakdown-item { text-align:center; }
+.breakdown-item .cat { font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+.breakdown-item .amt { font-size:1.1rem; font-weight:600; color:var(--text); }
+
+footer { text-align:center; padding:3rem 2rem; color:var(--muted); font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; border-top:1px solid rgba(255,255,255,0.05); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Dream Collection</div>
+  <nav>
+    <a href="#hypercars">Hypercars</a>
+    <a href="#supercars">Supercars</a>
+    <a href="#sportcars">Sportcars</a>
+    <a href="#dailydrivers">Daily Drivers</a>
+    <a href="#familycars">Familycars</a>
+    <a href="#projectcars">Projectcars</a>
+    <a href="#classics">Classics</a>
+    <a href="#motorbikes">Motorbikes</a>
+    <a href="#totaal">Totaal</a>
+  </nav>
+  <div class="grand-total">€ 230M+</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">The Ultimate Automotive Fantasy</div>
+  <h1>Dream<br>Collection</h1>
+  <div class="hero-divider"></div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">90+</div><div class="lbl">Voertuigen</div></div>
+    <div class="hero-stat"><div class="num">8</div><div class="lbl">Categorieën</div></div>
+    <div class="hero-stat"><div class="num">2300</div><div class="lbl">Max PK</div></div>
+    <div class="hero-stat"><div class="num">501</div><div class="lbl">Max km/h</div></div>
+  </div>
+  <div class="scroll-hint">↓ Scroll om te verkennen</div>
+</div>
+
+<!-- HYPERCARS -->
+<section id="hypercars">
+  <div class="section-header">
+    <div class="section-eyebrow">Categorie I</div>
+    <div class="section-title">Hypercars</div>
+    <div class="section-sub">De absolute top — geen grenzen aan snelheid of prijs</div>
+    <div class="section-price-bar">
+      <span>Categorie totaal</span>
+      <strong>€ 133.705.000</strong>
+    </div>
+  </div>
+  <div class="car-grid">
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Chiron Pur Sport</div><div class="car-specs"><div class="spec-item"><div class="val">1.479</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W16</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.200.000</div></div>
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Chiron Profilée</div><div class="car-specs"><div class="spec-item"><div class="val">1.479</div><div class="key">PK</div></div><div class="spec-item"><div class="val">380 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W16</div><div class="key">Motor</div></div></div><div class="car-price">€ 9.800.000</div></div>
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Chiron Super Sport Coupé de Foudre</div><div class="car-specs"><div class="spec-item"><div class="val">1.578</div><div class="key">PK</div></div><div class="spec-item"><div class="val">490 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W16</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.700.000</div></div>
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Divo</div><div class="car-specs"><div class="spec-item"><div class="val">1.500</div><div class="key">PK</div></div><div class="spec-item"><div class="val">380 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W16</div><div class="key">Motor</div></div></div><div class="car-price">€ 5.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Bolide</div><div class="car-specs"><div class="spec-item"><div class="val">1.826</div><div class="key">PK</div></div><div class="spec-item"><div class="val">501 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W16</div><div class="key">Motor</div></div></div><div class="car-price">€ 4.400.000</div></div>
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Centodieci</div><div class="car-specs"><div class="spec-item"><div class="val">1.600</div><div class="key">PK</div></div><div class="spec-item"><div class="val">380 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W16</div><div class="key">Motor</div></div></div><div class="car-price">€ 8.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Chiron Super Sport 300+</div><div class="car-specs"><div class="spec-item"><div class="val">1.578</div><div class="key">PK</div></div><div class="spec-item"><div class="val">490 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W16</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Veyron Grand Sport Vitesse</div><div class="car-specs"><div class="spec-item"><div class="val">1.500</div><div class="key">PK</div></div><div class="spec-item"><div class="val">407 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W16</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Mistral</div><div class="car-specs"><div class="spec-item"><div class="val">1.578</div><div class="key">PK</div></div><div class="spec-item"><div class="val">—</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W16</div><div class="key">Motor</div></div></div><div class="car-price">€ 5.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Bugatti</div><div class="car-name">Tourbillon</div><div class="car-specs"><div class="spec-item"><div class="val">1.800</div><div class="key">PK</div></div><div class="spec-item"><div class="val">380 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Hybrid V16</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.800.000</div></div>
+    <div class="car-card"><div class="car-brand">W Motors</div><div class="car-name">Fenyr Supersport</div><div class="car-specs"><div class="spec-item"><div class="val">800</div><div class="key">PK</div></div><div class="spec-item"><div class="val">400 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.650.000</div></div>
+    <div class="car-card"><div class="car-brand">W Motors</div><div class="car-name">Lykan Hypersport</div><div class="car-specs"><div class="spec-item"><div class="val">740</div><div class="key">PK</div></div><div class="spec-item"><div class="val">395 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Rimac</div><div class="car-name">Nevera</div><div class="car-specs"><div class="spec-item"><div class="val">1.914</div><div class="key">PK</div></div><div class="spec-item"><div class="val">412 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Elektrisch</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Rimac</div><div class="car-name">Nevera R</div><div class="car-specs"><div class="spec-item"><div class="val">2.107</div><div class="key">PK</div></div><div class="spec-item"><div class="val">412 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Elektrisch</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Essenza SCV12</div><div class="car-specs"><div class="spec-item"><div class="val">830</div><div class="key">PK</div></div><div class="spec-item"><div class="val">249 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.200.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Sian</div><div class="car-specs"><div class="spec-item"><div class="val">774</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Centenario Roadster</div><div class="car-specs"><div class="spec-item"><div class="val">770</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.800.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Veneno Coupé</div><div class="car-specs"><div class="spec-item"><div class="val">750</div><div class="key">PK</div></div><div class="spec-item"><div class="val">356 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 12.200.000</div></div>
+    <div class="car-card"><div class="car-brand">Apollo</div><div class="car-name">Intensa Emozione</div><div class="car-specs"><div class="spec-item"><div class="val">780</div><div class="key">PK</div></div><div class="spec-item"><div class="val">335 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.300.000</div></div>
+    <div class="car-card"><div class="car-brand">Apollo</div><div class="car-name">Project Evo</div><div class="car-specs"><div class="spec-item"><div class="val">780</div><div class="key">PK</div></div><div class="spec-item"><div class="val">335 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.300.000</div></div>
+    <div class="car-card"><div class="car-brand">McLaren</div><div class="car-name">Senna LM</div><div class="car-specs"><div class="spec-item"><div class="val">814</div><div class="key">PK</div></div><div class="spec-item"><div class="val">335 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.600.000</div></div>
+    <div class="car-card"><div class="car-brand">McLaren</div><div class="car-name">P1 GTR</div><div class="car-specs"><div class="spec-item"><div class="val">986</div><div class="key">PK</div></div><div class="spec-item"><div class="val">349 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.100.000</div></div>
+    <div class="car-card"><div class="car-brand">McLaren</div><div class="car-name">P1</div><div class="car-specs"><div class="spec-item"><div class="val">903</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.700.000</div></div>
+    <div class="car-card"><div class="car-brand">Porsche</div><div class="car-name">918 Spyder Weissach</div><div class="car-specs"><div class="spec-item"><div class="val">600</div><div class="key">PK</div></div><div class="spec-item"><div class="val">345 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.255.000</div></div>
+    <div class="car-card"><div class="car-brand">Ferrari</div><div class="car-name">LaFerrari Full Carbon</div><div class="car-specs"><div class="spec-item"><div class="val">950</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 4.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Ferrari</div><div class="car-name">Daytona SP3</div><div class="car-specs"><div class="spec-item"><div class="val">829</div><div class="key">PK</div></div><div class="spec-item"><div class="val">340 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Ferrari</div><div class="car-name">F12 TDF</div><div class="car-specs"><div class="spec-item"><div class="val">740</div><div class="key">PK</div></div><div class="spec-item"><div class="val">340 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Ferrari</div><div class="car-name">812 Competizione</div><div class="car-specs"><div class="spec-item"><div class="val">820</div><div class="key">PK</div></div><div class="spec-item"><div class="val">340 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.200.000</div></div>
+    <div class="car-card"><div class="car-brand">Pagani</div><div class="car-name">Huayra R</div><div class="car-specs"><div class="spec-item"><div class="val">838</div><div class="key">PK</div></div><div class="spec-item"><div class="val">383 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.600.000</div></div>
+    <div class="car-card"><div class="car-brand">Pagani</div><div class="car-name">Imola Roadster</div><div class="car-specs"><div class="spec-item"><div class="val">850</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 5.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Pagani</div><div class="car-name">Zonda Cinque</div><div class="car-specs"><div class="spec-item"><div class="val">678</div><div class="key">PK</div></div><div class="spec-item"><div class="val">354 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.300.000</div></div>
+    <div class="car-card"><div class="car-brand">Pagani</div><div class="car-name">Huayra Epitome</div><div class="car-specs"><div class="spec-item"><div class="val">864</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.300.000</div></div>
+    <div class="car-card"><div class="car-brand">De Tomaso</div><div class="car-name">P72</div><div class="car-specs"><div class="spec-item"><div class="val">700</div><div class="key">PK</div></div><div class="spec-item"><div class="val">369 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.600.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">Agera RS Phoenix</div><div class="car-specs"><div class="spec-item"><div class="val">1.360</div><div class="key">PK</div></div><div class="spec-item"><div class="val">447 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 5.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">Agera R</div><div class="car-specs"><div class="spec-item"><div class="val">1.142</div><div class="key">PK</div></div><div class="spec-item"><div class="val">418 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 6.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">Agera S</div><div class="car-specs"><div class="spec-item"><div class="val">1.030</div><div class="key">PK</div></div><div class="spec-item"><div class="val">420 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">Agera</div><div class="car-specs"><div class="spec-item"><div class="val">947</div><div class="key">PK</div></div><div class="spec-item"><div class="val">439 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">One:1</div><div class="car-specs"><div class="spec-item"><div class="val">1.341</div><div class="key">PK</div></div><div class="spec-item"><div class="val">440 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 6.550.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">CCGT</div><div class="car-specs"><div class="spec-item"><div class="val">600</div><div class="key">PK</div></div><div class="spec-item"><div class="val">394 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8</div><div class="key">Motor</div></div></div><div class="car-price">€ 4.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">CC850</div><div class="car-specs"><div class="spec-item"><div class="val">1.385</div><div class="key">PK</div></div><div class="spec-item"><div class="val">475 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.286.405</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">Regera</div><div class="car-specs"><div class="spec-item"><div class="val">1.500</div><div class="key">PK</div></div><div class="spec-item"><div class="val">410 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.900.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">Jesko Attack</div><div class="car-specs"><div class="spec-item"><div class="val">1.600</div><div class="key">PK</div></div><div class="spec-item"><div class="val">500 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">Jesko Odin</div><div class="car-specs"><div class="spec-item"><div class="val">1.600</div><div class="key">PK</div></div><div class="spec-item"><div class="val">500 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">Jesko Absolut</div><div class="car-specs"><div class="spec-item"><div class="val">1.600</div><div class="key">PK</div></div><div class="spec-item"><div class="val">500 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 4.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Koenigsegg</div><div class="car-name">Gemera</div><div class="car-specs"><div class="spec-item"><div class="val">2.300</div><div class="key">PK</div></div><div class="spec-item"><div class="val">400 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.700.000</div></div>
+    <div class="car-card"><div class="car-brand">Hennessey</div><div class="car-name">Venom F5 Revolution</div><div class="car-specs"><div class="spec-item"><div class="val">1.817</div><div class="key">PK</div></div><div class="spec-item"><div class="val">500 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.000.000</div></div>
+    <div class="car-card"><div class="car-brand">Mercedes-Benz</div><div class="car-name">AMG One</div><div class="car-specs"><div class="spec-item"><div class="val">1.063</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">F1 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.700.000</div></div>
+    <div class="car-card"><div class="car-brand">Aston Martin</div><div class="car-name">Valkyrie Coupé</div><div class="car-specs"><div class="spec-item"><div class="val">1.139</div><div class="key">PK</div></div><div class="spec-item"><div class="val">402 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Aston Martin</div><div class="car-name">Valkyrie AMR Pro</div><div class="car-specs"><div class="spec-item"><div class="val">1.139</div><div class="key">PK</div></div><div class="spec-item"><div class="val">402 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 3.500.000</div></div>
+    <div class="car-card"><div class="car-brand">Aston Martin</div><div class="car-name">Valour</div><div class="car-specs"><div class="spec-item"><div class="val">705</div><div class="key">PK</div></div><div class="spec-item"><div class="val">333 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.000.000</div></div>
+  </div>
+</section>
+
+<!-- SUPERCARS -->
+<section id="supercars">
+  <div class="section-header">
+    <div class="section-eyebrow">Categorie II</div>
+    <div class="section-title">Supercars</div>
+    <div class="section-sub">Extreem vermogen voor de weg</div>
+    <div class="section-price-bar"><span>Categorie totaal</span><strong>€ 19.534.000</strong></div>
+  </div>
+  <div class="car-grid">
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Aventador SVJ All White 2020</div><div class="car-specs"><div class="spec-item"><div class="val">770</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 804.000</div></div>
+    <div class="car-card"><div class="car-brand">Mansory</div><div class="car-name">Lamborghini Revuelto Initiate</div><div class="car-specs"><div class="spec-item"><div class="val">1.070</div><div class="key">PK</div></div><div class="spec-item"><div class="val">354 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 870.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">STO</div><div class="car-specs"><div class="spec-item"><div class="val">640</div><div class="key">PK</div></div><div class="spec-item"><div class="val">310 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V10</div><div class="key">Motor</div></div></div><div class="car-price">€ 250.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">STO Wingless</div><div class="car-specs"><div class="spec-item"><div class="val">640</div><div class="key">PK</div></div><div class="spec-item"><div class="val">310 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V10</div><div class="key">Motor</div></div></div><div class="car-price">€ 260.000</div></div>
+    <div class="car-card"><div class="car-brand">Maserati</div><div class="car-name">MC20 Cielo</div><div class="car-specs"><div class="spec-item"><div class="val">621</div><div class="key">PK</div></div><div class="spec-item"><div class="val">320 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 306.000</div></div>
+    <div class="car-card"><div class="car-brand">Mercedes-Benz</div><div class="car-name">AMG GT Black Series</div><div class="car-specs"><div class="spec-item"><div class="val">730</div><div class="key">PK</div></div><div class="spec-item"><div class="val">325 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 369.000</div></div>
+    <div class="car-card"><div class="car-brand">Audi</div><div class="car-name">R8 GT</div><div class="car-specs"><div class="spec-item"><div class="val">620</div><div class="key">PK</div></div><div class="spec-item"><div class="val">320 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V10 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 235.000</div></div>
+    <div class="car-card"><div class="car-brand">Porsche / Brabus</div><div class="car-name">911 Rocket R</div><div class="car-specs"><div class="spec-item"><div class="val">900</div><div class="key">PK</div></div><div class="spec-item"><div class="val">340 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 550.000</div></div>
+    <div class="car-card"><div class="car-brand">Porsche</div><div class="car-name">992 GT3 Touring</div><div class="car-specs"><div class="spec-item"><div class="val">510</div><div class="key">PK</div></div><div class="spec-item"><div class="val">320 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 320.000</div></div>
+    <div class="car-card"><div class="car-brand">Porsche</div><div class="car-name">992 GT3 RS Weissach</div><div class="car-specs"><div class="spec-item"><div class="val">525</div><div class="key">PK</div></div><div class="spec-item"><div class="val">305 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 365.000</div></div>
+    <div class="car-card"><div class="car-brand">Porsche</div><div class="car-name">911 GT2 RS Clubsport</div><div class="car-specs"><div class="spec-item"><div class="val">720</div><div class="key">PK</div></div><div class="spec-item"><div class="val">321 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 750.000</div></div>
+    <div class="car-card"><div class="car-brand">Aston Martin</div><div class="car-name">Vantage AMR Pro</div><div class="car-specs"><div class="spec-item"><div class="val">507</div><div class="key">PK</div></div><div class="spec-item"><div class="val">346 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.100.000</div></div>
+    <div class="car-card"><div class="car-brand">Aston Martin</div><div class="car-name">Vantage V12 Coupé</div><div class="car-specs"><div class="spec-item"><div class="val">700</div><div class="key">PK</div></div><div class="spec-item"><div class="val">322 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 300.000</div></div>
+    <div class="car-card"><div class="car-brand">Mansory</div><div class="car-name">Ferrari Roma Tempesta Verde</div><div class="car-specs"><div class="spec-item"><div class="val">710</div><div class="key">PK</div></div><div class="spec-item"><div class="val">332 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 650.000</div></div>
+    <div class="car-card"><div class="car-brand">Mansory</div><div class="car-name">Ferrari SF90 Stradale</div><div class="car-specs"><div class="spec-item"><div class="val">1.100</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 800.000</div></div>
+    <div class="car-card"><div class="car-brand">Mansory</div><div class="car-name">Ferrari F12 La Rivoluzione</div><div class="car-specs"><div class="spec-item"><div class="val">1.200</div><div class="key">PK</div></div><div class="spec-item"><div class="val">370 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 2.067.000</div></div>
+    <div class="car-card"><div class="car-brand">Novitec</div><div class="car-name">Ferrari F12 N-Largo S</div><div class="car-specs"><div class="spec-item"><div class="val">781</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 450.000</div></div>
+    <div class="car-card"><div class="car-brand">Ferrari</div><div class="car-name">599XX Evo</div><div class="car-specs"><div class="spec-item"><div class="val">730</div><div class="key">PK</div></div><div class="spec-item"><div class="val">343 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.750.000</div></div>
+    <div class="car-card"><div class="car-brand">Novitec</div><div class="car-name">Ferrari 812 GTS N-Largo</div><div class="car-specs"><div class="spec-item"><div class="val">840</div><div class="key">PK</div></div><div class="spec-item"><div class="val">345 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 715.000</div></div>
+    <div class="car-card"><div class="car-brand">Novitec</div><div class="car-name">Ferrari SF90 Stradale</div><div class="car-specs"><div class="spec-item"><div class="val">1.109</div><div class="key">PK</div></div><div class="spec-item"><div class="val">340 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 550.000</div></div>
+    <div class="car-card"><div class="car-brand">Ferrari</div><div class="car-name">488 Pista</div><div class="car-specs"><div class="spec-item"><div class="val">720</div><div class="key">PK</div></div><div class="spec-item"><div class="val">340 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 330.000</div></div>
+    <div class="car-card"><div class="car-brand">Gintani</div><div class="car-name">Lamborghini Revuelto</div><div class="car-specs"><div class="spec-item"><div class="val">1.015</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Hybrid</div><div class="key">Motor</div></div></div><div class="car-price">€ 750.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Huracán STO</div><div class="car-specs"><div class="spec-item"><div class="val">640</div><div class="key">PK</div></div><div class="spec-item"><div class="val">310 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V10</div><div class="key">Motor</div></div></div><div class="car-price">€ 350.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Huracán Sterrato Coupé</div><div class="car-specs"><div class="spec-item"><div class="val">610</div><div class="key">PK</div></div><div class="spec-item"><div class="val">260 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V10</div><div class="key">Motor</div></div></div><div class="car-price">€ 280.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Aventador SV</div><div class="car-specs"><div class="spec-item"><div class="val">740</div><div class="key">PK</div></div><div class="spec-item"><div class="val">353 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 525.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Ultimae</div><div class="car-specs"><div class="spec-item"><div class="val">769</div><div class="key">PK</div></div><div class="spec-item"><div class="val">355 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 655.000</div></div>
+    <div class="car-card"><div class="car-brand">Lexus</div><div class="car-name">LFA</div><div class="car-specs"><div class="spec-item"><div class="val">552</div><div class="key">PK</div></div><div class="spec-item"><div class="val">325 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V10 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 850.000</div></div>
+    <div class="car-card"><div class="car-brand">Lexus</div><div class="car-name">LFA Nürburgring Edition</div><div class="car-specs"><div class="spec-item"><div class="val">563</div><div class="key">PK</div></div><div class="spec-item"><div class="val">325 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V10 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 850.000</div></div>
+    <div class="car-card"><div class="car-brand">TechArt</div><div class="car-name">911 GTstreet R</div><div class="car-specs"><div class="spec-item"><div class="val">710</div><div class="key">PK</div></div><div class="spec-item"><div class="val">350 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 355.000</div></div>
+    <div class="car-card"><div class="car-brand">Novitec</div><div class="car-name">McLaren 765LT Coupé</div><div class="car-specs"><div class="spec-item"><div class="val">855</div><div class="key">PK</div></div><div class="spec-item"><div class="val">330 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 500.000</div></div>
+  </div>
+</section>
+
+<!-- SPORTCARS -->
+<section id="sportcars">
+  <div class="section-header">
+    <div class="section-eyebrow">Categorie III</div>
+    <div class="section-title">Sportcars</div>
+    <div class="section-sub">Pure rijdynamiek en krachtige motoren</div>
+    <div class="section-price-bar"><span>Categorie totaal</span><strong>€ 3.900.000</strong></div>
+  </div>
+  <div class="car-grid">
+    <div class="car-card"><div class="car-brand">Lexus</div><div class="car-name">LC500</div><div class="car-specs"><div class="spec-item"><div class="val">471</div><div class="key">PK</div></div><div class="spec-item"><div class="val">270 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 150.000</div></div>
+    <div class="car-card"><div class="car-brand">BMW</div><div class="car-name">M5 F90 CS</div><div class="car-specs"><div class="spec-item"><div class="val">600</div><div class="key">PK</div></div><div class="spec-item"><div class="val">309 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 160.000</div></div>
+    <div class="car-card"><div class="car-brand">BMW</div><div class="car-name">M4 G82 CS</div><div class="car-specs"><div class="spec-item"><div class="val">510</div><div class="key">PK</div></div><div class="spec-item"><div class="val">303 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">I6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 150.000</div></div>
+    <div class="car-card"><div class="car-brand">BMW</div><div class="car-name">E30 M3</div><div class="car-specs"><div class="spec-item"><div class="val">197</div><div class="key">PK</div></div><div class="spec-item"><div class="val">240 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">I4 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 110.000</div></div>
+    <div class="car-card"><div class="car-brand">Ford</div><div class="car-name">Mustang Shelby GT500</div><div class="car-specs"><div class="spec-item"><div class="val">507</div><div class="key">PK</div></div><div class="spec-item"><div class="val">293 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 SC</div><div class="key">Motor</div></div></div><div class="car-price">€ 75.000</div></div>
+    <div class="car-card"><div class="car-brand">Ford</div><div class="car-name">Mustang GTD</div><div class="car-specs"><div class="spec-item"><div class="val">800</div><div class="key">PK</div></div><div class="spec-item"><div class="val">325 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 SC</div><div class="key">Motor</div></div></div><div class="car-price">€ 325.000</div></div>
+    <div class="car-card"><div class="car-brand">Mercedes-Benz</div><div class="car-name">C63 AMG Black Series 2011</div><div class="car-specs"><div class="spec-item"><div class="val">517</div><div class="key">PK</div></div><div class="spec-item"><div class="val">300 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 140.000</div></div>
+    <div class="car-card"><div class="car-brand">Brabus</div><div class="car-name">Rocket 1000</div><div class="car-specs"><div class="spec-item"><div class="val">1.000</div><div class="key">PK</div></div><div class="spec-item"><div class="val">316 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">I6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 565.000</div></div>
+    <div class="car-card"><div class="car-brand">Audi / ABT</div><div class="car-name">RS7 Legacy Edition</div><div class="car-specs"><div class="spec-item"><div class="val">760</div><div class="key">PK</div></div><div class="spec-item"><div class="val">320 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 150.000</div></div>
+    <div class="car-card"><div class="car-brand">Porsche</div><div class="car-name">991 Turbo S</div><div class="car-specs"><div class="spec-item"><div class="val">650</div><div class="key">PK</div></div><div class="spec-item"><div class="val">330 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 330.000</div></div>
+    <div class="car-card"><div class="car-brand">Porsche</div><div class="car-name">911 S/T</div><div class="car-specs"><div class="spec-item"><div class="val">525</div><div class="key">PK</div></div><div class="spec-item"><div class="val">300 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 410.000</div></div>
+    <div class="car-card"><div class="car-brand">Porsche</div><div class="car-name">911 Dakar</div><div class="car-specs"><div class="spec-item"><div class="val">480</div><div class="key">PK</div></div><div class="spec-item"><div class="val">240 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Flat-6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 310.000</div></div>
+    <div class="car-card"><div class="car-brand">Alfa Romeo</div><div class="car-name">Giulia GTA</div><div class="car-specs"><div class="spec-item"><div class="val">540</div><div class="key">PK</div></div><div class="spec-item"><div class="val">300 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 220.000</div></div>
+    <div class="car-card"><div class="car-brand">Alpina</div><div class="car-name">B5 Limousine</div><div class="car-specs"><div class="spec-item"><div class="val">500</div><div class="key">PK</div></div><div class="spec-item"><div class="val">330 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 200.000</div></div>
+    <div class="car-card"><div class="car-brand">Chevrolet</div><div class="car-name">Corvette C8</div><div class="car-specs"><div class="spec-item"><div class="val">490</div><div class="key">PK</div></div><div class="spec-item"><div class="val">312 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 80.000</div></div>
+    <div class="car-card"><div class="car-brand">Ferrari</div><div class="car-name">430 Scuderia</div><div class="car-specs"><div class="spec-item"><div class="val">503</div><div class="key">PK</div></div><div class="spec-item"><div class="val">319 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 375.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Murciélago SV</div><div class="car-specs"><div class="spec-item"><div class="val">670</div><div class="key">PK</div></div><div class="spec-item"><div class="val">342 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 750.000</div></div>
+    <div class="car-card"><div class="car-brand">Dodge</div><div class="car-name">Viper ACR Extreme 2016</div><div class="car-specs"><div class="spec-item"><div class="val">645</div><div class="key">PK</div></div><div class="spec-item"><div class="val">285 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V10 NA</div><div class="key">Motor</div></div></div><div class="car-price">€ 245.000</div></div>
+  </div>
+</section>
+
+<!-- DAILY DRIVERS -->
+<section id="dailydrivers">
+  <div class="section-header">
+    <div class="section-eyebrow">Categorie IV</div>
+    <div class="section-title">Daily Drivers</div>
+    <div class="section-sub">Luxe en kracht voor dagelijks gebruik</div>
+    <div class="section-price-bar"><span>Categorie totaal</span><strong>€ 2.284.850</strong></div>
+  </div>
+  <div class="car-grid">
+    <div class="car-card"><div class="car-brand">Audi / ABT</div><div class="car-name">RSQ8 ABT-R</div><div class="car-specs"><div class="spec-item"><div class="val">740</div><div class="key">PK</div></div><div class="spec-item"><div class="val">315 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 309.850</div></div>
+    <div class="car-card"><div class="car-brand">Mansory</div><div class="car-name">Bentley GT</div><div class="car-specs"><div class="spec-item"><div class="val">1.100</div><div class="key">PK</div></div><div class="spec-item"><div class="val">330 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W12 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 500.000</div></div>
+    <div class="car-card"><div class="car-brand">Rolls-Royce</div><div class="car-name">Spectre</div><div class="car-specs"><div class="spec-item"><div class="val">577</div><div class="key">PK</div></div><div class="spec-item"><div class="val">250 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Elektrisch</div><div class="key">Motor</div></div></div><div class="car-price">€ 420.000</div></div>
+    <div class="car-card"><div class="car-brand">Mercedes-Maybach</div><div class="car-name">S680</div><div class="car-specs"><div class="spec-item"><div class="val">604</div><div class="key">PK</div></div><div class="spec-item"><div class="val">250 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 300.000</div></div>
+    <div class="car-card"><div class="car-brand">Audi / ABT</div><div class="car-name">RS6 ABT-R</div><div class="car-specs"><div class="spec-item"><div class="val">740</div><div class="key">PK</div></div><div class="spec-item"><div class="val">320 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 320.000</div></div>
+    <div class="car-card"><div class="car-brand">Novitec</div><div class="car-name">Lamborghini Urus Esteso</div><div class="car-specs"><div class="spec-item"><div class="val">782</div><div class="key">PK</div></div><div class="spec-item"><div class="val">311 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 350.000</div></div>
+    <div class="car-card"><div class="car-brand">TechArt</div><div class="car-name">Panamera Grand GT</div><div class="car-specs"><div class="spec-item"><div class="val">720</div><div class="key">PK</div></div><div class="spec-item"><div class="val">326 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 180.000</div></div>
+    <div class="car-card"><div class="car-brand">Alpina</div><div class="car-name">B5 GT Touring</div><div class="car-specs"><div class="spec-item"><div class="val">634</div><div class="key">PK</div></div><div class="spec-item"><div class="val">328 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 145.000</div></div>
+    <div class="car-card"><div class="car-brand">Tesla</div><div class="car-name">Model S Plaid</div><div class="car-specs"><div class="spec-item"><div class="val">1.020</div><div class="key">PK</div></div><div class="spec-item"><div class="val">320 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">Elektrisch</div><div class="key">Motor</div></div></div><div class="car-price">€ 90.000</div></div>
+  </div>
+</section>
+
+<!-- FAMILYCARS -->
+<section id="familycars">
+  <div class="section-header">
+    <div class="section-eyebrow">Categorie V</div>
+    <div class="section-title">Familycars</div>
+    <div class="section-sub">Ruimte, comfort en karakter</div>
+    <div class="section-price-bar"><span>Categorie totaal</span><strong>€ 3.970.000</strong></div>
+  </div>
+  <div class="car-grid">
+    <div class="car-card"><div class="car-brand">Brabus</div><div class="car-name">XLP 800 6x6 Adventure</div><div class="car-specs"><div class="spec-item"><div class="val">800</div><div class="key">PK</div></div><div class="spec-item"><div class="val">210 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 1.300.000</div></div>
+    <div class="car-card"><div class="car-brand">Ford</div><div class="car-name">Ranger Raptor</div><div class="car-specs"><div class="spec-item"><div class="val">288</div><div class="key">PK</div></div><div class="spec-item"><div class="val">183 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 60.000</div></div>
+    <div class="car-card"><div class="car-brand">Brabus</div><div class="car-name">Maybach GL 600 Brabus 800</div><div class="car-specs"><div class="spec-item"><div class="val">800</div><div class="key">PK</div></div><div class="spec-item"><div class="val">300 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 450.000</div></div>
+    <div class="car-card"><div class="car-brand">BMW</div><div class="car-name">X6 M Competition 2022</div><div class="car-specs"><div class="spec-item"><div class="val">617</div><div class="key">PK</div></div><div class="spec-item"><div class="val">285 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 130.000</div></div>
+    <div class="car-card"><div class="car-brand">Mansory</div><div class="car-name">Bentley Bentayga</div><div class="car-specs"><div class="spec-item"><div class="val">900</div><div class="key">PK</div></div><div class="spec-item"><div class="val">323 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W12 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 410.000</div></div>
+    <div class="car-card"><div class="car-brand">Bentley</div><div class="car-name">Continental GT S</div><div class="car-specs"><div class="spec-item"><div class="val">550</div><div class="key">PK</div></div><div class="spec-item"><div class="val">335 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">W12 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 245.000</div></div>
+    <div class="car-card"><div class="car-brand">Mansory</div><div class="car-name">Rolls-Royce Cullinan Coastline</div><div class="car-specs"><div class="spec-item"><div class="val">610</div><div class="key">PK</div></div><div class="spec-item"><div class="val">280 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 685.000</div></div>
+    <div class="car-card"><div class="car-brand">Novitec</div><div class="car-name">Rolls-Royce Cullinan Black Badge</div><div class="car-specs"><div class="spec-item"><div class="val">707</div><div class="key">PK</div></div><div class="spec-item"><div class="val">250 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 650.000</div></div>
+    <div class="car-card"><div class="car-brand">Jeep</div><div class="car-name">Wrangler Brute</div><div class="car-specs"><div class="spec-item"><div class="val">380</div><div class="key">PK</div></div><div class="spec-item"><div class="val">177 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8</div><div class="key">Motor</div></div></div><div class="car-price">€ 140.000</div></div>
+    <div class="car-card"><div class="car-brand">Land Rover</div><div class="car-name">Defender 2017</div><div class="car-specs"><div class="spec-item"><div class="val">200</div><div class="key">PK</div></div><div class="spec-item"><div class="val">240 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">I4</div><div class="key">Motor</div></div></div><div class="car-price">€ 100.000</div></div>
+  </div>
+</section>
+
+<!-- PROJECTCARS -->
+<section id="projectcars">
+  <div class="section-header">
+    <div class="section-eyebrow">Categorie VI</div>
+    <div class="section-title">Projectcars</div>
+    <div class="section-sub">Tuning, track-builds en custom creaties</div>
+    <div class="section-price-bar"><span>Categorie totaal</span><strong>€ 3.260.000</strong></div>
+  </div>
+  <div class="car-grid">
+    <div class="car-card"><div class="car-brand">Nissan</div><div class="car-name">GT-R 1300HP</div><div class="car-specs"><div class="spec-item"><div class="val">2.000</div><div class="key">PK</div></div><div class="spec-item"><div class="val">357 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">VR38 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 310.000</div></div>
+    <div class="car-card"><div class="car-brand">BMW / PSM</div><div class="car-name">M2 F87 Widebody</div><div class="car-specs"><div class="spec-item"><div class="val">370</div><div class="key">PK</div></div><div class="spec-item"><div class="val">285 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">I6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 70.000</div></div>
+    <div class="car-card"><div class="car-brand">Audi / ABT</div><div class="car-name">RS3 ABT-R</div><div class="car-specs"><div class="spec-item"><div class="val">460</div><div class="key">PK</div></div><div class="spec-item"><div class="val">300 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">I5 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 145.000</div></div>
+    <div class="car-card"><div class="car-brand">Liberty Walk</div><div class="car-name">Toyota Supra A90</div><div class="car-specs"><div class="spec-item"><div class="val">429</div><div class="key">PK</div></div><div class="spec-item"><div class="val">255 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">I6 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 95.000</div></div>
+    <div class="car-card"><div class="car-brand">Toyota</div><div class="car-name">Supra MK4 TS Style</div><div class="car-specs"><div class="spec-item"><div class="val">326</div><div class="key">PK</div></div><div class="spec-item"><div class="val">250 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">2JZ Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 60.000</div></div>
+    <div class="car-card"><div class="car-brand">Ferrari</div><div class="car-name">488 GT3 Evo</div><div class="car-specs"><div class="spec-item"><div class="val">592</div><div class="key">PK</div></div><div class="spec-item"><div class="val">339 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 950.000</div></div>
+    <div class="car-card"><div class="car-brand">LB Works</div><div class="car-name">Lamborghini Aventador GT Evo</div><div class="car-specs"><div class="spec-item"><div class="val">750</div><div class="key">PK</div></div><div class="spec-item"><div class="val">354 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V12</div><div class="key">Motor</div></div></div><div class="car-price">€ 590.000</div></div>
+    <div class="car-card"><div class="car-brand">Lamborghini</div><div class="car-name">Huracán Super Trofeo Evo</div><div class="car-specs"><div class="spec-item"><div class="val">611</div><div class="key">PK</div></div><div class="spec-item"><div class="val">280 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V10</div><div class="key">Motor</div></div></div><div class="car-price">€ 285.000</div></div>
+    <div class="car-card"><div class="car-brand">Liberty Walk</div><div class="car-name">McLaren 720S Carbon</div><div class="car-specs"><div class="spec-item"><div class="val">710</div><div class="key">PK</div></div><div class="spec-item"><div class="val">341 km/h</div><div class="key">Top Speed</div></div><div class="spec-item"><div class="val">V8 Bi-T</div><div class="key">Motor</div></div></div><div class="car-price">€ 375.000</div></div>
+    <div class="car-card"><div class="car
